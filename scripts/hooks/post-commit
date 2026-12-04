@@ -1,0 +1,30 @@
+#!/bin/sh
+# 提交后自动推送到 Gitee。
+# 安装：运行 scripts/install-git-hooks.bat（会复制到 .git/hooks/）。
+# 说明：推送失败（断网 / 凭据失效 / 远端拒绝）只记日志并提示，绝不让 commit 失败。
+
+REMOTE="origin"
+BRANCH="master"
+LOG=".git/auto-push.log"
+
+current=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
+if [ "$current" != "$BRANCH" ]; then
+    echo "[auto-push] 当前分支 $current，仅 $BRANCH 自动推送，已跳过"
+    exit 0
+fi
+
+if ! git remote get-url "$REMOTE" >/dev/null 2>&1; then
+    echo "[auto-push] 未配置远端 $REMOTE，已跳过"
+    exit 0
+fi
+
+echo "[auto-push] 正在推送到 $REMOTE/$BRANCH …"
+if GIT_TERMINAL_PROMPT=0 git push "$REMOTE" "HEAD:$BRANCH" >>"$LOG" 2>&1; then
+    echo "[auto-push] 完成：https://gitee.com/KingJin-web/asset-summary"
+else
+    echo "[auto-push] 推送失败，详情见 $LOG"
+    echo "[auto-push] 常见原因：未联网 / Gitee 凭据失效 / 仓库已设为私有但未登录"
+    tail -3 "$LOG" 2>/dev/null | sed 's/^/           /'
+fi
+
+exit 0

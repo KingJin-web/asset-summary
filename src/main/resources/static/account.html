@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>账号安全 · 月度资产汇总</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="icon" href="/favicon.ico">
+</head>
+<body data-page="account">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>账号安全</h1>
+                <p id="headSub">修改登录密码</p>
+            </div>
+            <div class="head-actions">
+                <a class="btn" href="index.html">返回看板</a>
+            </div>
+        </div>
+
+        <div class="card" id="accountCard">
+            <div class="card-head"><h2>当前账号</h2></div>
+            <div class="card-body">
+                <div class="kv-grid">
+                    <div><span>账号</span><b id="accUsername">—</b></div>
+                    <div><span>上次登录</span><b id="accLastLogin">—</b></div>
+                    <div><span>会话有效期</span><b>闲置 7 天自动登出</b></div>
+                </div>
+                <p class="hint" style="margin-top:12px">
+                    同一账号在其他设备上的登录不会被强制下线，修改密码后请自行在公共设备上退出。
+                </p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+            <div class="card-head"><h2>修改密码</h2><span class="hint" id="pwdHint"></span></div>
+            <div class="card-body">
+                <form id="pwdForm" novalidate>
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="curPwd">当前密码</label>
+                            <input id="curPwd" type="password" autocomplete="current-password" required>
+                        </div>
+                        <div class="field">
+                            <label for="newPwd">新密码</label>
+                            <input id="newPwd" type="password" autocomplete="new-password" required>
+                        </div>
+                        <div class="field">
+                            <label for="newPwd2">确认新密码</label>
+                            <input id="newPwd2" type="password" autocomplete="new-password" required>
+                        </div>
+                    </div>
+
+                    <ul class="pw-rules" id="pwRules">
+                        <li data-rule="length">至少 10 位</li>
+                        <li data-rule="classes">字母 / 数字 / 符号至少两类</li>
+                        <li data-rule="diff">与当前密码不同</li>
+                        <li data-rule="match">两次输入一致</li>
+                    </ul>
+
+                    <div class="form-actions">
+                        <button class="btn primary" id="pwdSubmit" type="submit">保存新密码</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

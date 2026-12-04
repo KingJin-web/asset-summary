@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>数据导入导出 · 月度资产汇总</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="icon" href="/favicon.ico">
+</head>
+<body data-page="data">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>数据导入导出</h1>
+                <p id="headSub">备份整库数据、导出 Excel 报表，或从表格批量补录余额</p>
+            </div>
+            <div class="head-actions">
+                <a class="btn" href="report.html">查看明细报表</a>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <h2>导出</h2>
+                        <p class="card-sub">当前 <b id="statMonths">—</b> 期盘点、<b id="statAccounts">—</b> 个科目</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="export-list">
+                        <div class="export-item">
+                            <div class="ei-main">
+                                <b>JSON 完整备份</b>
+                                <span>科目 + 所有月份余额，可原样恢复；换机器迁移用这个</span>
+                            </div>
+                            <a class="btn primary" href="/api/data/export?format=json">下载</a>
+                        </div>
+                        <div class="export-item">
+                            <div class="ei-main">
+                                <b>Excel 工作簿</b>
+                                <span>三张表：科目、月度汇总、明细矩阵，适合存档与分享</span>
+                            </div>
+                            <a class="btn" href="/api/data/export?format=xlsx">下载</a>
+                        </div>
+                        <div class="export-item">
+                            <div class="ei-main">
+                                <b>CSV 明细矩阵</b>
+                                <span>纯文本表格，Excel / WPS / Numbers 都能直接打开</span>
+                            </div>
+                            <a class="btn" href="/api/data/export?format=csv">下载</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <h2>导入</h2>
+                        <p class="card-sub">先预检再写入，预检不会改动任何数据</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <label class="drop-zone" id="dropZone">
+                        <input type="file" id="fileInput" accept=".json,.xlsx,.csv" hidden>
+                        <div class="dz-icon">⇪</div>
+                        <div class="dz-title">点击选择文件，或把文件拖到这里</div>
+                        <div class="dz-sub">支持 .json 备份、.xlsx 工作簿、.csv 表格，最大 5MB</div>
+                    </label>
+
+                    <div class="file-line" id="fileLine" hidden>
+                        <span class="tag blue" id="fileTag">JSON</span>
+                        <b id="fileName"></b>
+                        <span class="muted" id="fileSize"></span>
+                        <button class="link-btn" id="btnClear">移除</button>
+                    </div>
+
+                    <div class="field" id="modeField">
+                        <label>导入方式</label>
+                        <div class="radio-row">
+                            <label class="radio">
+                                <input type="radio" name="mode" value="MERGE" checked>
+                                <span><b>合并</b>：按「科目 + 月份」更新，其余数据保留</span>
+                            </label>
+                            <label class="radio">
+                                <input type="radio" name="mode" value="REPLACE">
+                                <span><b>覆盖恢复</b>：清空现有数据后按备份重建（仅 JSON）</span>
+                            </label>
+                        </div>
+                        <p class="danger-hint" id="replaceWarn" hidden>
+                            覆盖恢复会删除当前全部科目与盘点记录，请先导出一份 JSON 备份。
+                        </p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn primary" id="btnPreview" disabled>预检</button>
+                        <a class="btn" href="/api/data/template">下载导入模板</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="resultCard" hidden>
+            <div class="card-head">
+                <div>
+                    <h2 id="resultTitle">预检结果</h2>
+                    <p class="card-sub" id="resultSub"></p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="stat-grid">
+                    <div><span>新增科目</span><b id="sAccCreated">0</b></div>
+                    <div><span>匹配科目</span><b id="sAccMatched">0</b></div>
+                    <div><span>新增月份</span><b id="sMonthCreated">0</b></div>
+                    <div><span>沿用月份</span><b id="sMonthExisting">0</b></div>
+                    <div><span>写入记录</span><b id="sInsert">0</b></div>
+                    <div><span>更新记录</span><b id="sUpdate" class="warn">0</b></div>
+                    <div><span>无变化</span><b id="sSame">0</b></div>
+                    <div><span>文件最新一期净资产</span><b id="sNet">—</b></div>
+                </div>
+
+                <div class="notice-list" id="noticeList" hidden></div>
+
+                <div class="form-actions" id="applyRow" hidden>
+                    <button class="btn primary" id="btnApply">确认导入</button>
+                    <button class="btn" id="btnCancelApply">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <div><h2>格式说明</h2></div>
+            </div>
+            <div class="card-body">
+                <table class="data plain">
+                    <thead>
+                    <tr>
+                        <th style="width:120px">格式</th>
+                        <th>可导出</th>
+                        <th>可导入</th>
+                        <th>说明</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><b>JSON</b></td>
+                        <td>完整备份</td>
+                        <td>合并 / 覆盖</td>
+                        <td>唯一能还原科目属性（分类、性质、排序、启停）与全部历史的格式；建议每次大改前导出一份</td>
+                    </tr>
+                    <tr>
+                        <td><b>Excel</b></td>
+                        <td>三张表</td>
+                        <td>读取「明细」表</td>
+                        <td>表头固定为 科目 / 分类 / 性质 / 各月份（yyyy-MM）；单元格留空表示不写入，清零请显式填 0</td>
+                    </tr>
+                    <tr>
+                        <td><b>CSV</b></td>
+                        <td>明细矩阵</td>
+                        <td>按明细表解析</td>
+                        <td>Excel 另存为 CSV 时的 GBK 编码也能识别；导出的文件带 UTF-8 BOM，双击不乱码</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/data.js"></script>
+</body>
+</html>

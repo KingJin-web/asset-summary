@@ -1,0 +1,41 @@
+{
+  "accounts": [
+    { "name": "示例储蓄卡", "category": "BANK", "nature": "ASSET", "sortNo": 101, "remark": null },
+    { "name": "示例工资卡", "category": "BANK", "nature": "ASSET", "sortNo": 102, "remark": null },
+    { "name": "示例支付宝", "category": "PAY", "nature": "ASSET", "sortNo": 201, "remark": null },
+    { "name": "示例基金账户", "category": "INVEST", "nature": "ASSET", "sortNo": 301, "remark": null },
+    { "name": "示例借出款", "category": "RECEIVABLE", "nature": "ASSET", "sortNo": 401, "remark": null },
+    { "name": "示例信用卡", "category": "LIABILITY", "nature": "LIABILITY", "sortNo": 501, "remark": null },
+    { "name": "示例公积金", "category": "VIRTUAL", "nature": "VIRTUAL", "sortNo": 601, "remark": null }
+  ],
+  "months": [
+    {
+      "monthKey": "2026-01",
+      "snapshotDate": "2026-01-01",
+      "remark": "示例数据",
+      "records": [
+        { "account": "示例储蓄卡", "amount": 30000.00 },
+        { "account": "示例工资卡", "amount": 12000.00 },
+        { "account": "示例支付宝", "amount": 2500.00 },
+        { "account": "示例基金账户", "amount": 18000.00 },
+        { "account": "示例借出款", "amount": 5000.00 },
+        { "account": "示例信用卡", "amount": 3200.00 },
+        { "account": "示例公积金", "amount": 9000.00 }
+      ]
+    },
+    {
+      "monthKey": "2026-02",
+      "snapshotDate": "2026-02-01",
+      "remark": "示例数据",
+      "records": [
+        { "account": "示例储蓄卡", "amount": 32500.00 },
+        { "account": "示例工资卡", "amount": 13500.00 },
+        { "account": "示例支付宝", "amount": 2100.00 },
+        { "account": "示例基金账户", "amount": 18600.00 },
+        { "account": "示例借出款", "amount": 5000.00 },
+        { "account": "示例信用卡", "amount": 2800.00 },
+        { "account": "示例公积金", "amount": 9000.00 }
+      ]
+    }
+  ]
+}

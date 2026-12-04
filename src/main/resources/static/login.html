@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>登录 · 月度资产汇总</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="icon" href="/favicon.ico">
+</head>
+<body class="auth-body">
+<main class="auth-card">
+    <div class="auth-brand">
+        <div class="brand-mark">资</div>
+        <div class="brand-text">
+            <b>月度资产汇总</b>
+            <span>Asset Summary</span>
+        </div>
+    </div>
+
+    <h1 class="auth-title">登录后继续</h1>
+    <p class="auth-sub">系统仅限本人使用，数据只存放在本机数据库。</p>
+
+    <form id="loginForm" novalidate>
+        <div class="field">
+            <label for="username">账号</label>
+            <input id="username" name="username" type="text" autocomplete="username"
+                   spellcheck="false" required autofocus>
+        </div>
+        <div class="field">
+            <label for="password">密码</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+
+        <p class="auth-error" id="loginError" hidden></p>
+
+        <button class="btn primary auth-submit" id="loginBtn" type="submit">登录</button>
+    </form>
+
+    <p class="auth-foot">连续输错 5 次将锁定 15 分钟</p>
+</main>
+<script src="js/login.js"></script>
+</body>
+</html>

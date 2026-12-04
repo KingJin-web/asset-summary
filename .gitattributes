@@ -1,0 +1,13 @@
+# 统一换行：源码与文档在工作区保持 LF，避免跨平台差异
+* text=auto eol=lf
+
+# git 钩子必须 LF，否则 Git for Windows 执行时可能报错
+scripts/hooks/* text eol=lf
+
+# Windows 批处理必须 CRLF
+*.bat text eol=crlf
+
+# 二进制资源不做换行转换
+*.png binary
+*.ico binary
+*.jar binary

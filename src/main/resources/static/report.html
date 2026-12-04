@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>明细报表 · 月度资产汇总</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="icon" href="/favicon.ico">
+</head>
+<body data-page="report">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>明细报表</h1>
+                <p id="headSub">科目 × 月份 全量明细，横向对比每一项余额的变化</p>
+            </div>
+            <div class="head-actions">
+                <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2)">
+                    <input type="checkbox" id="chkHideZero" style="width:auto"> 隐藏全为 0 的科目
+                </label>
+                <button class="btn" id="btnExportMatrix">导出 CSV</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <h2>科目月度明细</h2>
+                <span class="hint" id="matrixHint"></span>
+            </div>
+            <div class="card-body">
+                <div class="table-wrap" style="max-height:calc(100vh - 220px)">
+                    <table class="data sticky-first" id="matrixTable">
+                        <thead id="matrixHead"></thead>
+                        <tbody id="matrixBody">
+                        <tr>
+                            <td><div class="empty">加载中…</div></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

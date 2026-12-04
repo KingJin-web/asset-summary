@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>总览看板 · 月度资产汇总</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="icon" href="/favicon.ico">
+</head>
+<body data-page="dashboard">
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>总览看板</h1>
+                <p id="headSub">正在加载盘点数据…</p>
+            </div>
+            <div class="head-actions">
+                <button class="btn" id="btnExportSummary">导出月度汇总</button>
+                <button class="btn primary" id="btnNewMonth">录入盘点</button>
+            </div>
+        </div>
+
+        <section class="kpi-grid" id="kpis"></section>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-head">
+                    <h2>净资产走势</h2>
+                    <span class="hint" id="trendHint"></span>
+                </div>
+                <div class="card-body">
+                    <div class="chart" id="trendChart"></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-head">
+                    <h2>资产构成</h2>
+                    <span class="hint" id="compoHint"></span>
+                </div>
+                <div class="card-body">
+                    <div class="chart" id="compoChart"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2 even">
+            <div class="card">
+                <div class="card-head">
+                    <h2>较上次变动 TOP 8</h2>
+                    <span class="hint" id="moverHint"></span>
+                </div>
+                <div class="card-body">
+                    <div class="rank-list" id="moverList"></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-head">
+                    <h2>负债明细</h2>
+                    <span class="hint" id="liabHint"></span>
+                </div>
+                <div class="card-body">
+                    <div id="liabList"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

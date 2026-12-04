@@ -1,0 +1,66 @@
+server:
+  port: 8090
+  # 只监听本机回环地址，由前置的 Nginx / Caddy 反向代理对外提供 HTTPS。
+  # 若确实要让 Java 进程直接对外，改成 0.0.0.0，并务必同时设置 APP_COOKIE_SECURE=true 与 HTTPS。
+  address: ${SERVER_ADDRESS:0.0.0.0}
+  # 反向代理场景下读取 X-Forwarded-For / X-Forwarded-Proto，日志与限流才能拿到真实客户端 IP
+  forward-headers-strategy: framework
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+    # 数据导入上传限制：单个备份文件 5MB 足够（20 年 × 50 科目的明细约 1MB）
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+    session:
+      # 闲置超过该时长自动登出
+      timeout: ${SESSION_TIMEOUT:7d}
+      cookie:
+        name: ASSETSESSION
+        http-only: true
+        same-site: lax
+        # 公网 HTTPS 部署必须设为 true，否则 Cookie 会通过明文 HTTP 传输
+        secure: ${APP_COOKIE_SECURE:false}
+
+spring:
+  application:
+    name: asset-summary
+  # 默认使用 SQLite，数据库文件在项目根目录 data/asset.db
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    # foreign_keys=on：开启外键约束（新建的库生效；已有库的表结构不变，仅受应用层保护）
+    url: jdbc:sqlite:data/asset.db?journal_mode=WAL&busy_timeout=5000&synchronous=NORMAL&foreign_keys=on
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 1
+      pool-name: asset-sqlite-pool
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/schema-sqlite.sql
+  # 静态资源不做浏览器缓存：Spring Security 默认给所有响应加 no-store，
+  # 这样在公共设备上退出登录后按"后退"也看不到上一次的页面快照。
+  # 代价是 ECharts 等静态文件每次重新下载（开启 gzip 后约 350KB）。
+
+logging:
+  level:
+    root: info
+    com.asset.summary: info
+  file:
+    name: logs/asset-summary.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 14
+      total-size-cap: 200MB
+
+# 登录账号引导：仅在数据库里还没有任何账号时生效（不会覆盖已修改的密码）
+app:
+  security:
+    admin-username: ${ASSET_ADMIN_USERNAME:admin}
+    # 留空则随机生成 16 位密码并打印到控制台，只打印一次
+    admin-password: ${ASSET_ADMIN_PASSWORD:}
+    # 忘记密码时的找回入口：以 --app.security.reset-password=新密码 启动一次即可，用完立刻去掉
+    reset-password: ${ASSET_RESET_PASSWORD:}

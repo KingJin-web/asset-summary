@@ -1,0 +1,17 @@
+# 使用 MySQL：先建库，再启动时加 --spring.profiles.active=mysql
+# CREATE DATABASE asset_summary DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/asset_summary?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      pool-name: asset-mysql-pool
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/schema-mysql.sql
